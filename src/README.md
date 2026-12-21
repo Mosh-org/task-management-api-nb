@@ -59,6 +59,14 @@ The server reads the port from the `PORT` environment variable. If not set, it d
 PORT=3000 go run cmd/rest-server/main.go
 ```
 
+## Version
+
+`GET /health` reports the version held in `server.Version` (default `1.1.0`). Override it at build time:
+
+```bash
+go build -ldflags "-X github.com/cloudstreet-dev/REST-gRPC-in-33-Languages/code/go/rest/server.Version=1.2.0" -o bin/rest-server cmd/rest-server/main.go
+```
+
 ## API Endpoints
 
 ### Health Check

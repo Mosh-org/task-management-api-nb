@@ -14,6 +14,10 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// Version is the application version reported by GET /health. Override at build
+// time with: -ldflags "-X github.com/cloudstreet-dev/REST-gRPC-in-33-Languages/code/go/rest/server.Version=X.Y.Z"
+var Version = "1.1.0"
+
 // Handler holds the HTTP handlers
 type Handler struct {
 	taskService    *services.TaskService
@@ -72,7 +76,7 @@ func (h *Handler) healthCheck(c *gin.Context) {
 		"status":    "healthy",
 		"timestamp": time.Now().Format(time.RFC3339),
 		"service":   "task-api-go",
-		"version":   "1.1.0",
+		"version":   Version,
 		"process": gin.H{
 			"owner":    processOwner,
 			"hostname": hostname,
